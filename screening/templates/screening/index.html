@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Screening System | 2024-2025 Market Intelligence</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --lighter: #f1f5f9;
+            --white: #ffffff;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --gray-light: #cbd5e1;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 30px rgba(0,0,0,0.12);
+            --shadow-xl: 0 20px 40px rgba(0,0,0,0.15);
+            --radius: 16px;
+            --radius-sm: 8px;
+            --radius-lg: 24px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f0fdfa 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 50%, var(--secondary) 100%);
+            color: white;
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .header-subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .market-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat-card:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-5px);
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+
+        /* Info Banner */
+        .info-banner {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-left: 5px solid var(--primary);
+            padding: 25px;
+            margin: 30px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            flex-shrink: 0;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 50px 40px;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-group {
+            margin-bottom: 40px;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark);
+            font-size: 1.1em;
+        }
+
+        label i {
+            color: var(--primary);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 20px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius);
+            font-size: 15px;
+            font-family: inherit;
+            resize: vertical;
+            transition: var(--transition);
+            background: var(--light);
+            line-height: 1.8;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        /* File Upload */
+        .file-upload-area {
+            border: 3px dashed var(--gray-light);
+            border-radius: var(--radius);
+            padding: 60px 40px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--light) 0%, var(--lighter) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .file-upload-area::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(99, 102, 241, 0.03) 0%, transparent 70%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .file-upload-area:hover::before {
+            opacity: 1;
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+            transform: translateY(-2px);
+        }
+
+        .file-upload-area.dragover {
+            border-color: var(--primary);
+            background: #ddd6fe;
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            color: white;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .upload-text h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .upload-text p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .file-list {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .file-item {
+            background: white;
+            padding: 15px 20px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-light);
+            transition: var(--transition);
+        }
+
+        .file-item:hover {
+            box-shadow: var(--shadow);
+            transform: translateY(-2px);
+        }
+
+        .file-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            flex-shrink: 0;
+        }
+
+        .file-info {
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        .file-name {
+            font-weight: 600;
+            color: var(--dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-size {
+            font-size: 0.85em;
+            color: var(--gray);
+        }
+
+        .remove-file {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 1.3em;
+            padding: 5px;
+            transition: var(--transition);
+            opacity: 0.7;
+        }
+
+        .remove-file:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            font-size: 1.1em;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: var(--lighter);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-light);
+            transform: translateY(-2px);
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 80px 40px;
+        }
+
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            border: 6px solid var(--lighter);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .loading p {
+            color: var(--gray);
+            font-size: 1.1em;
+            margin-bottom: 40px;
+        }
+
+        .loading-progress {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .progress-item {
+            background: var(--light);
+            padding: 25px;
+            border-radius: var(--radius);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--lighter);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            border-radius: 3px;
+            animation: progress 2s ease-in-out infinite;
+        }
+
+        @keyframes progress {
+            0%, 100% { width: 30%; }
+            50% { width: 90%; }
+        }
+
+        /* Results */
+        .results-section {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--lighter);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .results-title {
+            font-size: 2.2em;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .results-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-sm {
+            padding: 12px 24px;
+            font-size: 0.95em;
+            font-weight: 600;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-info {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-sm:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Summary Stats */
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, var(--light) 0%, white 100%);
+            padding: 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid var(--gray-light);
+            transition: var(--transition);
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .summary-value {
+            font-size: 3em;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .summary-label {
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* Candidate Cards */
+        .candidate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+            gap: 30px;
+        }
+
+        .candidate-card {
+            background: white;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius);
+            padding: 35px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .candidate-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .candidate-card.top-candidate {
+            border-color: var(--success);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.15);
+        }
+
+        .rank-badge {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.95em;
+            box-shadow: var(--shadow);
+        }
+
+        .candidate-card.top-candidate .rank-badge {
+            background: linear-gradient(135deg, var(--success), #34d399);
+        }
+
+        .candidate-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--lighter);
+        }
+
+        .candidate-name {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .candidate-meta {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            color: var(--gray);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.95em;
+        }
+
+        /* Score Display */
+        .score-display {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            font-weight: 800;
+            color: white;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(135deg, currentColor, transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.3;
+        }
+
+        .score-high {
+            background: linear-gradient(135deg, var(--success), #34d399);
+        }
+
+        .score-medium {
+            background: linear-gradient(135deg, var(--warning), #fbbf24);
+        }
+
+        .score-low {
+            background: linear-gradient(135deg, var(--danger), #f87171);
+        }
+
+        .score-metrics {
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .metric-item {
+            background: var(--light);
+            padding: 15px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .metric-item:hover {
+            background: var(--lighter);
+            transform: translateX(3px);
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            color: var(--gray);
+        }
+
+        .metric-value {
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .metric-bar-container {
+            height: 8px;
+            background: var(--lighter);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .metric-bar {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s ease-out;
+        }
+
+        /* Skills */
+        .skills-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .skills-box {
+            background: var(--light);
+            padding: 25px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .skills-box:hover {
+            background: var(--lighter);
+            transform: translateY(-3px);
+        }
+
+        .skills-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .skills-title {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skills-count {
+            font-size: 0.9em;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 1px solid;
+        }
+
+        .skill-tag:hover {
+            transform: scale(1.05);
+        }
+
+        .skill-matched {
+            background: #d1fae5;
+            color: #065f46;
+            border-color: #a7f3d0;
+        }
+
+        .skill-missing {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: #fecaca;
+        }
+
+        .skill-growth {
+            background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+            color: #1e3a8a;
+            border-color: #a5b4fc;
+            font-weight: 700;
+        }
+
+        /* Portfolio & Strengths */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .portfolio-item {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            border: 2px solid var(--gray-light);
+            transition: var(--transition);
+        }
+
+        .portfolio-item.active {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            border-color: var(--success);
+        }
+
+        .portfolio-item i {
+            font-size: 1.5em;
+            margin-bottom: 8px;
+        }
+
+        .portfolio-label {
+            font-size: 0.85em;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .strengths-box {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            padding: 25px;
+            border-radius: var(--radius);
+            margin: 25px 0;
+            border-left: 5px solid var(--primary);
+        }
+
+        .strengths-title {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .strengths-list {
+            list-style: none;
+        }
+
+        .strengths-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: var(--dark);
+        }
+
+        .strengths-list li:last-child {
+            border-bottom: none;
+        }
+
+        .strengths-list i {
+            color: var(--primary);
+            margin-top: 3px;
+        }
+
+        .justification-box {
+            background: white;
+            padding: 25px;
+            border-radius: var(--radius);
+            border-left: 5px solid var(--success);
+            margin-top: 25px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .justification-text {
+            color: var(--gray);
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        /* Error Message */
+        .error-message {
+            display: none;
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            border-left: 5px solid var(--danger);
+            padding: 25px;
+            border-radius: var(--radius);
+            margin: 30px 0;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .error-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            flex-shrink: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .candidate-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 30px 20px;
+            }
+
+            .header {
+                padding: 40px 20px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .skills-section {
+                grid-template-columns: 1fr;
+            }
+
+            .score-display {
+                flex-direction: column;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .score-metrics {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>
+                    <div class="header-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    AI Resume Screening System
+                </h1>
+                <div class="header-subtitle">
+                    2024-2025 Market Intelligence • Bias-Reduced Evaluation • Portfolio-First Analysis
+                </div>
+                
+                <div class="market-stats">
+                    <div class="stat-card">
+                        <span class="stat-value">78%</span>
+                        <span class="stat-label">AI/ML Role Growth</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">2.3%</span>
+                        <span class="stat-label">Cybersecurity Unemployment</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">90%+</span>
+                        <span class="stat-label">Cloud Adoption</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">83%</span>
+                        <span class="stat-label">Rust Satisfaction</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-banner">
+            <div class="info-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div>
+                <strong>Enhanced Bias Reduction:</strong> This AI system removes personal identifiers (emails, phones, names) and focuses on skills, portfolio evidence, and market-relevant specializations. Results should be reviewed by HR professionals alongside traditional evaluation methods.
+            </div>
+        </div>
+
+        <div class="content">
+            <form id="screeningForm">
+                <div class="section-title">
+                    <div class="section-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    Job Requirements
+                </div>
+
+                <div class="form-group">
+                    <label for="jobDescription">
+                        <i class="fas fa-file-alt"></i>
+                        Job Description *
+                    </label>
+                    <textarea 
+                        id="jobDescription" 
+                        name="job_description" 
+                        rows="12" 
+                        placeholder="📋 Paste your detailed job description here...
+
+Example structure:
+• Position Title & Overview
+• Required Technical Skills (programming languages, frameworks, tools)
+• Cloud Platforms (AWS, Azure, GCP)
+• Experience Level (years)
+• Education Requirements
+• Preferred Certifications
+• Specializations (AI/ML, Cybersecurity, DevOps, etc.)
+• Portfolio Requirements (GitHub, projects, contributions)
+
+The more detailed your job description, the more accurate the screening results will be."
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        Upload Resumes (PDF, DOCX, TXT) *
+                    </label>
+                    <div class="file-upload-area" id="fileUploadArea">
+                        <input type="file" id="fileInput" name="resume_files" accept=".pdf,.docx,.txt" multiple style="display: none;">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="upload-text">
+                            <h3>Drag & Drop Files or Click to Browse</h3>
+                            <p>Upload resumes in PDF, DOCX, or TXT format. Multiple files supported. Maximum 10MB per file.</p>
+                        </div>
+                        <div class="file-list" id="fileList"></div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-secondary" id="resetBtn">
+                        <i class="fas fa-redo"></i> Reset Form
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="screenBtn">
+                        <i class="fas fa-magic"></i> Screen Candidates with AI
+                    </button>
+                </div>
+            </form>
+
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+                <h2>AI Analysis in Progress</h2>
+                <p>Analyzing resumes with 2024-2025 market intelligence, extracting skills, and evaluating candidates...</p>
+                
+                <div class="loading-progress">
+                    <div class="progress-item">
+                        <div class="progress-bar"><div class="progress-fill"></div></div>
+                        <span>Extracting Text</span>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-bar"><div class="progress-fill" style="animation-delay: 0.3s;"></div></div>
+                        <span>Analyzing Skills</span>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-bar"><div class="progress-fill" style="animation-delay: 0.6s;"></div></div>
+                        <span>Market Alignment</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-section" id="results">
+                <div class="results-header">
+                    <h2 class="results-title"><i class="fas fa-chart-line"></i> Screening Results</h2>
+                    <div class="results-actions">
+                        <button class="btn-sm btn-info" id="exportBtn">
+                            <i class="fas fa-file-code"></i> Export JSON
+                        </button>
+                        <button class="btn-sm btn-success" id="downloadBtn">
+                            <i class="fas fa-file-csv"></i> Download CSV
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="summary-stats" id="summaryStats"></div>
+                <div class="candidate-grid" id="candidatesList"></div>
+            </div>
+
+            <div class="error-message" id="errorMessage">
+                <div class="error-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div id="errorText"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('screeningForm');
+        const fileInput = document.getElementById('fileInput');
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const fileList = document.getElementById('fileList');
+        const loading = document.getElementById('loading');
+        const results = document.getElementById('results');
+        const candidatesList = document.getElementById('candidatesList');
+        const errorMessage = document.getElementById('errorMessage');
+        const errorText = document.getElementById('errorText');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const exportBtn = document.getElementById('exportBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const summaryStats = document.getElementById('summaryStats');
+        
+        let selectedFiles = [];
+        let resultsData = null;
+
+        // File upload handlers
+        fileUploadArea.addEventListener('click', () => fileInput.click());
+
+        fileUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUploadArea.classList.add('dragover');
+        });
+
+        fileUploadArea.addEventListener('dragleave', () => {
+            fileUploadArea.classList.remove('dragover');
+        });
+
+        fileUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUploadArea.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+
+        function handleFiles(files) {
+            selectedFiles = [...selectedFiles, ...Array.from(files)];
+            displayFileList();
+        }
+
+        function displayFileList() {
+            if (selectedFiles.length === 0) {
+                fileList.innerHTML = '';
+                return;
+            }
+
+            fileList.innerHTML = selectedFiles.map((file, index) => {
+                const icon = getFileIcon(file.name);
+                return `
+                    <div class="file-item">
+                        <div class="file-icon" style="background: ${icon.bg}; color: ${icon.color};">
+                            <i class="${icon.class}"></i>
+                        </div>
+                        <div class="file-info">
+                            <div class="file-name">${file.name}</div>
+                            <div class="file-size">${formatFileSize(file.size)}</div>
+                        </div>
+                        <button type="button" class="remove-file" onclick="removeFile(${index})">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getFileIcon(filename) {
+            const ext = filename.toLowerCase().split('.').pop();
+            const icons = {
+                pdf: { class: 'fas fa-file-pdf', bg: '#fee2e2', color: '#ef4444' },
+                docx: { class: 'fas fa-file-word', bg: '#dbeafe', color: '#3b82f6' },
+                txt: { class: 'fas fa-file-alt', bg: '#f3f4f6', color: '#6b7280' }
+            };
+            return icons[ext] || icons.txt;
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / 1048576).toFixed(1) + ' MB';
+        }
+
+        window.removeFile = function(index) {
+            selectedFiles.splice(index, 1);
+            displayFileList();
+        };
+
+        // Form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const jobDescription = document.getElementById('jobDescription').value.trim();
+            
+            if (!jobDescription || jobDescription.length < 20) {
+                showError('Please provide a detailed job description (at least 20 characters).');
+                return;
+            }
+            
+            if (selectedFiles.length === 0) {
+                showError('Please upload at least one resume.');
+                return;
+            }
+
+            loading.style.display = 'block';
+            results.style.display = 'none';
+            errorMessage.style.display = 'none';
+
+            const formData = new FormData();
+            formData.append('job_description', jobDescription);
+            selectedFiles.forEach(file => formData.append('resume_files', file));
+
+            try {
+                const response = await fetch('/screen/', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || data.error) {
+                    throw new Error(data.error || 'Server error');
+                }
+
+                displayResults(data);
+            } catch (error) {
+                showError(`Error: ${error.message}`);
+            } finally {
+                loading.style.display = 'none';
+            }
+        });
+
+        function displayResults(data) {
+            resultsData = data;
+            
+            const avgScore = data.results.reduce((sum, c) => sum + c.overall_score, 0) / data.results.length;
+            const highGrowth = data.results.filter(c => c.details.high_growth_skills >= 2).length;
+            const strongPortfolio = data.results.filter(c => 
+                Object.values(c.details.portfolio_indicators).filter(Boolean).length >= 3
+            ).length;
+            
+            summaryStats.innerHTML = `
+                <div class="summary-card">
+                    <div class="summary-value">${data.total_candidates}</div>
+                    <div class="summary-label">Candidates Screened</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-value">${avgScore.toFixed(1)}%</div>
+                    <div class="summary-label">Average Score</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-value">${highGrowth}</div>
+                    <div class="summary-label">High-Growth Specialists</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-value">${strongPortfolio}</div>
+                    <div class="summary-label">Strong Portfolio</div>
+                </div>
+            `;
+            
+            candidatesList.innerHTML = data.results.map((candidate, index) => 
+                createCandidateCard(candidate, index + 1)
+            ).join('');
+
+            results.style.display = 'block';
+            results.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function createCandidateCard(candidate, rank) {
+            const score = candidate.overall_score;
+            const scoreClass = score >= 70 ? 'score-high' : score >= 40 ? 'score-medium' : 'score-low';
+            const topClass = rank <= 3 ? 'top-candidate' : '';
+            
+            return `
+                <div class="candidate-card ${topClass}">
+                    <div class="rank-badge">#${rank}</div>
+                    
+                    <div class="candidate-header">
+                        <div class="candidate-name">
+                            <i class="fas fa-user-circle"></i>
+                            ${candidate.name}
+                        </div>
+                        <div class="candidate-meta">
+                            <span class="meta-item">
+                                <i class="fas fa-briefcase"></i>
+                                ${candidate.details.experience_years} years
+                            </span>
+                            <span class="meta-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                ${candidate.details.education_level}
+                            </span>
+                            <span class="meta-item">
+                                <i class="fas fa-certificate"></i>
+                                ${candidate.details.certifications.length} certs
+                            </span>
+                            <span class="meta-item">
+                                <i class="fas fa-code"></i>
+                                ${candidate.details.total_skills} skills
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="score-display">
+                        <div class="score-circle ${scoreClass}">
+                            ${score}%
+                        </div>
+                        <div class="score-metrics">
+                            ${Object.entries(candidate.scores).map(([key, value]) => `
+                                <div class="metric-item">
+                                    <div class="metric-header">
+                                        <span>${formatMetricLabel(key)}</span>
+                                        <span class="metric-value">${value}%</span>
+                                    </div>
+                                    <div class="metric-bar-container">
+                                        <div class="metric-bar ${scoreClass}" style="width: ${value}%"></div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="skills-section">
+                        <div class="skills-box">
+                            <div class="skills-header">
+                                <div class="skills-title">
+                                    <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                                    Matched Skills
+                                </div>
+                                <span class="skills-count">${candidate.matched_skills.length}</span>
+                            </div>
+                            <div class="skill-tags">
+                                ${candidate.matched_skills.slice(0, 10).map(skill => 
+                                    `<span class="skill-tag skill-matched">${skill}</span>`
+                                ).join('') || '<span style="color: var(--gray);">No matches</span>'}
+                            </div>
+                        </div>
+                        
+                        <div class="skills-box">
+                            <div class="skills-header">
+                                <div class="skills-title">
+                                    <i class="fas fa-times-circle" style="color: var(--danger);"></i>
+                                    Missing Skills
+                                </div>
+                                <span class="skills-count">${candidate.missing_skills.length}</span>
+                            </div>
+                            <div class="skill-tags">
+                                ${candidate.missing_skills.slice(0, 10).map(skill => 
+                                    `<span class="skill-tag skill-missing">${skill}</span>`
+                                ).join('') || '<span style="color: var(--gray);">All matched</span>'}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-grid">
+                        ${Object.entries(candidate.details.portfolio_indicators).map(([key, value]) => `
+                            <div class="portfolio-item ${value ? 'active' : ''}">
+                                <i class="fas ${value ? 'fa-check-circle' : 'fa-times-circle'}" 
+                                   style="color: ${value ? 'var(--success)' : 'var(--gray)'}"></i>
+                                <div class="portfolio-label">${formatPortfolioLabel(key)}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="strengths-box">
+                        <div class="strengths-title">
+                            <i class="fas fa-star"></i>
+                            Key Strengths
+                        </div>
+                        <ul class="strengths-list">
+                            ${candidate.strengths.map(strength => `
+                                <li><i class="fas fa-check"></i> ${strength}</li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="justification-box">
+                        <div class="justification-text">
+                            <i class="fas fa-lightbulb" style="color: var(--warning); margin-right: 8px;"></i>
+                            ${candidate.justification}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function formatMetricLabel(key) {
+            const labels = {
+                semantic: 'Content Match',
+                keywords: 'Skill Match',
+                experience: 'Experience',
+                education: 'Education',
+                specialization: 'Specialization',
+                portfolio: 'Portfolio',
+                certifications: 'Certifications'
+            };
+            return labels[key] || key;
+        }
+
+        function formatPortfolioLabel(key) {
+            const labels = {
+                github: 'GitHub',
+                portfolio: 'Portfolio',
+                open_source: 'Open Source',
+                projects: 'Projects',
+                deployed: 'Deployed',
+                freelance: 'Freelance',
+                hackathon: 'Hackathon',
+                contribution: 'Contributions'
+            };
+            return labels[key] || key;
+        }
+
+        function showError(message) {
+            errorText.textContent = message;
+            errorMessage.style.display = 'flex';
+            errorMessage.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Export handlers
+        downloadBtn.addEventListener('click', () => {
+            if (!resultsData) return;
+            
+            let csv = 'Rank,Name,Score,Experience,Education,Matched,Missing,Growth Skills,Portfolio\n';
+            resultsData.results.forEach((c, i) => {
+                csv += `${i+1},"${c.name}",${c.overall_score},${c.details.experience_years},${c.details.education_level},${c.matched_skills.length},${c.missing_skills.length},${c.details.high_growth_skills},${Object.values(c.details.portfolio_indicators).filter(Boolean).length}\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `screening_${Date.now()}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        exportBtn.addEventListener('click', () => {
+            if (!resultsData) return;
+            
+            const blob = new Blob([JSON.stringify(resultsData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `screening_${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        resetBtn.addEventListener('click', () => {
+            form.reset();
+            selectedFiles = [];
+            displayFileList();
+            results.style.display = 'none';
+            errorMessage.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
